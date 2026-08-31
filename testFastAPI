@@ -1,0 +1,16 @@
+pip install fastapi uvicorn
+uvicorn main:app --reload
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"message": "Hello world. Praise the lord!"}
+
+@app.get("/check/{number}")
+def check_number(number: int):
+    if number == 7:
+        return {"result": "Have a good day,"}
+    else:
+        return {"result": "you should enter a good number"}
